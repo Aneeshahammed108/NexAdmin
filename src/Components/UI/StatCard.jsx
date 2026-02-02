@@ -1,20 +1,18 @@
-export default function StatCard({ title, value, icon }) {
-  return (
-    <div className="bg-white border rounded-lg p-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm text-gray-500">{title}</p>
-          <p className="mt-1 text-2xl font-semibold text-gray-900">
-            {value}
-          </p>
-        </div>
+"use client";
 
-        {icon && (
-          <div className="h-10 w-10 flex items-center justify-center rounded-full bg-blue-100 text-blue-600 text-lg">
-            {icon}
-          </div>
-        )}
-      </div>
+import Link from "next/link";
+
+export default function StatCard({ title, value, href }) {
+  const content = (
+    <div className="bg-white rounded-xl border p-6 hover:shadow-md transition cursor-pointer">
+      <p className="text-sm text-gray-500">{title}</p>
+      <p className="text-2xl font-semibold mt-2">{value}</p>
     </div>
   );
+
+  if (href) {
+    return <Link href={href}>{content}</Link>;
+  }
+
+  return content;
 }

@@ -21,4 +21,15 @@ export const employees = [
     joined: "10 Feb 2023",
     location: "Chennai",
   },
+  {
+    id: 3,
+    name: "Alex Martin",
+    email: "alex.martin@example.com",
+    phone: "+1 555 234 9876",
+    designation: "Software Engineer",
+    department: "Engineering",
+    status: "Active",
+    joined: "05 Aug 2022",
+    location: "New York",
+  },
 ];

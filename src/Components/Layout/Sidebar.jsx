@@ -7,12 +7,11 @@ import {
   LayoutDashboard,
   Users,
   CalendarCheck,
-  FileText,
+  PlaneTakeoff,
   Wallet,
   IndianRupee,
-  BarChart3,
+  FileBarChart,
   Settings,
-  ChevronDown,
 } from "lucide-react";
 
 const menu = [
@@ -24,9 +23,7 @@ const menu = [
   {
     title: "Employees",
     icon: Users,
-    children: [
-      { title: "Employee List", path: "/employees" },
-    ],
+    children: [{ title: "Employee List", path: "/employees" }],
   },
   {
     title: "Attendance",
@@ -34,11 +31,16 @@ const menu = [
     children: [
       { title: "Daily Attendance", path: "/attendance/daily" },
       { title: "Attendance Records", path: "/attendance/records" },
+      { title: "Attendance Analytics", path: "/attendance/analytics" },
+      {
+        title: "Employee Analytics",
+        path: "/attendance/employee-analytics",
+      },
     ],
   },
   {
     title: "Leave Management",
-    icon: FileText,
+    icon: PlaneTakeoff,
     children: [
       { title: "Leave Requests", path: "/leave/requests" },
       { title: "Leave History", path: "/leave/history" },
@@ -62,7 +64,7 @@ const menu = [
   },
   {
     title: "Reports",
-    icon: BarChart3,
+    icon: FileBarChart,
     children: [
       { title: "Attendance Report", path: "/reports/attendance" },
       { title: "Payroll Report", path: "/reports/payroll" },
@@ -82,22 +84,39 @@ export default function Sidebar() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState(null);
 
-  // Auto-open submenu based on route
+  // ✅ SAFE auto-open submenu based on route
   useEffect(() => {
+    if (!pathname) return;
+
+    // Special case: employee profile pages
+    if (pathname.startsWith("/employees/")) {
+      setOpenMenu("Employees");
+      return;
+    }
+
     const parent = menu.find(
       (m) =>
-        m.children &&
-        m.children.some((c) => pathname.startsWith(c.path))
+        m &&
+        Array.isArray(m.children) &&
+        m.children.some(
+          (c) => c?.path && pathname.startsWith(c.path)
+        )
     );
-    if (parent) setOpenMenu(parent.title);
+
+    if (parent?.title) {
+      setOpenMenu(parent.title);
+    }
   }, [pathname]);
 
-  const isActive = (path) => pathname === path;
+  const isActive = (path) =>
+    path &&
+    (pathname === path ||
+      pathname.startsWith(path + "/"));
 
   return (
-    <aside className="fixed left-0 top-0 z-40 h-screen w-64 bg-white border-r">
+    <aside className="fixed left-0 top-0 h-screen w-64 bg-white border-r z-40">
       {/* Logo */}
-      <div className="h-16 flex items-center justify-between px-4 border-b font-bold text-lg">
+      <div className="h-16 flex items-center justify-center border-b font-bold text-lg">
         NexAdmin
       </div>
 
@@ -107,15 +126,17 @@ export default function Sidebar() {
           const Icon = item.icon;
           const isOpen = openMenu === item.title;
 
+          // Single link
           if (!item.children) {
             return (
               <Link
                 key={item.title}
                 href={item.path}
                 className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition
-                  ${isActive(item.path)
-                    ? "bg-blue-600 text-white"
-                    : "text-gray-700 hover:bg-gray-100"
+                  ${
+                    isActive(item.path)
+                      ? "bg-blue-600 text-white"
+                      : "text-gray-700 hover:bg-gray-100"
                   }`}
               >
                 <Icon size={18} />
@@ -124,11 +145,14 @@ export default function Sidebar() {
             );
           }
 
+          // Parent with submenu
           return (
             <div key={item.title}>
               <button
                 onClick={() =>
-                  setOpenMenu(isOpen ? null : item.title)
+                  setOpenMenu(
+                    isOpen ? null : item.title
+                  )
                 }
                 className="w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100"
               >
@@ -136,11 +160,9 @@ export default function Sidebar() {
                   <Icon size={18} />
                   {item.title}
                 </span>
-                <ChevronDown
-                  size={16}
-                  className={`transition ${isOpen ? "rotate-180" : ""
-                    }`}
-                />
+                <span className="text-xs">
+                  {isOpen ? "▾" : "▸"}
+                </span>
               </button>
 
               {isOpen && (
@@ -150,9 +172,10 @@ export default function Sidebar() {
                       key={sub.title}
                       href={sub.path}
                       className={`block px-3 py-2 rounded-md text-sm transition
-                        ${pathname.startsWith(sub.path)
-                          ? "bg-blue-50 text-blue-600 font-medium"
-                          : "text-gray-600 hover:bg-gray-100"
+                        ${
+                          isActive(sub.path)
+                            ? "bg-blue-500 text-white"
+                            : "text-gray-600 hover:bg-gray-100"
                         }`}
                     >
                       {sub.title}
@@ -166,7 +189,7 @@ export default function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="absolute bottom-0 w-full text-center text-xs text-gray-400 py-2 border-t">
+      <div className="absolute bottom-0 w-full border-t text-xs text-gray-500 text-center py-2">
         © 2026 NexAdmin
       </div>
     </aside>
