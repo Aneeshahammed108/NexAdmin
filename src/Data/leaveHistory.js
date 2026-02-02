@@ -1,0 +1,38 @@
+export const leaveHistory = [
+  {
+    id: 1,
+    employee: "Alex Martin",
+    type: "Casual Leave",
+    from: "2026-01-12",
+    to: "2026-01-14",
+    days: 3,
+    status: "Approved",
+  },
+  {
+    id: 2,
+    employee: "Priya Sharma",
+    type: "Sick Leave",
+    from: "2026-01-20",
+    to: "2026-01-21",
+    days: 2,
+    status: "Rejected",
+  },
+  {
+    id: 3,
+    employee: "John Doe",
+    type: "Work From Home",
+    from: "2026-02-02",
+    to: "2026-02-02",
+    days: 1,
+    status: "Approved",
+  },
+  {
+    id: 4,
+    employee: "Emily Clark",
+    type: "Annual Leave",
+    from: "2026-02-05",
+    to: "2026-02-10",
+    days: 6,
+    status: "Approved",
+  },
+];

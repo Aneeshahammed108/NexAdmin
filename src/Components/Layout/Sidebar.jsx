@@ -44,6 +44,7 @@ const menu = [
     children: [
       { title: "Leave Requests", path: "/leave/requests" },
       { title: "Leave History", path: "/leave/history" },
+      {title: "Leave Analytics", path: "/leave/analytics"}
     ],
   },
   {
@@ -52,6 +53,7 @@ const menu = [
     children: [
       { title: "Payroll Summary", path: "/payroll" },
       { title: "Payslips", path: "/payroll/payslips" },
+      {title: "payroll Analytics", path: "/payroll/analytics"},
     ],
   },
   {
