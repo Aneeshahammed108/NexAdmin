@@ -1,0 +1,120 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import PageHeader from "@/Components/Layout/PageHeader";
+import StatCard from "@/Components/UI/StatCard";
+
+import ProfileCard from "@/Components/Dashboard/ProfileCard";
+import AttendanceCard from "@/Components/Dashboard/AttendanceCard";
+import TeamMembers from "@/Components/Dashboard/TeamMembers";
+import Birthdays from "@/Components/Dashboard/Birthdays";
+import Notifications from "@/Components/Dashboard/Notifications";
+import Meetings from "@/Components/Dashboard/Meetings";
+
+import LeaveDetails from "@/Components/Dashboard/LeaveDetails";
+import HoursStats from "@/Components/Dashboard/HoursStats";
+import ProjectsGrid from "@/Components/Dashboard/ProjectsGrid";
+import TasksList from "@/Components/Dashboard/TasksList";
+import PerformanceChart from "@/Components/Dashboard/PerformanceChart";
+
+/* ---------------- Skeleton Components ---------------- */
+
+function CardSkeleton({ height = "h-32" }) {
+  return (
+    <div
+      className={`animate-pulse rounded-xl border bg-gray-100 dark:bg-gray-800 ${height}`}
+    />
+  );
+}
+
+function StatSkeleton() {
+  return (
+    <div className="animate-pulse bg-gray-100 dark:bg-gray-800 border rounded-xl h-24" />
+  );
+}
+
+/* ---------------- Page ---------------- */
+
+export default function DashboardOverview() {
+  const [loading, setLoading] = useState(true);
+
+  // Simulate API loading
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="space-y-8">
+      {/* Page Header */}
+      <PageHeader
+        title="Dashboard"
+        subtitle="Overview of your HR system"
+      />
+
+      {/* Main Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* ================= LEFT COLUMN ================= */}
+        <div className="space-y-8">
+          {loading ? (
+            <>
+              <CardSkeleton height="h-48" />
+              <CardSkeleton height="h-64" />
+              <CardSkeleton height="h-56" />
+            </>
+          ) : (
+            <>
+              <ProfileCard />
+              <AttendanceCard />
+              <TeamMembers />
+              <Birthdays />
+              <Notifications />
+              <Meetings />
+            </>
+          )}
+        </div>
+
+        {/* ================= RIGHT COLUMN ================= */}
+        <div className="lg:col-span-2 space-y-8">
+          {/* KPI Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            {loading ? (
+              <>
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+              </>
+            ) : (
+              <>
+                <StatCard title="Total Employees" value="128" />
+                <StatCard title="Present Today" value="96" />
+                <StatCard title="On Leave" value="12" />
+                <StatCard title="Payroll This Month" value="₹4,80,000" />
+              </>
+            )}
+          </div>
+
+          {/* Content Sections */}
+          {loading ? (
+            <>
+              <CardSkeleton height="h-72" />
+              <CardSkeleton height="h-40" />
+              <CardSkeleton height="h-80" />
+              <CardSkeleton height="h-64" />
+            </>
+          ) : (
+            <>
+              <LeaveDetails />
+              <HoursStats />
+              <ProjectsGrid />
+              <TasksList />
+              <PerformanceChart />
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
