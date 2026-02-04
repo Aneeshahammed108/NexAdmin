@@ -1,4 +1,4 @@
-import EmployeeSalaryProfile from "@/Pages/Employees/EmployeeSalaryProfile";
+import EmployeeSalaryProfile from "@/Views/Employees/EmployeeSalaryProfile";
 
 export default function Page() {
   return <EmployeeSalaryProfile />;

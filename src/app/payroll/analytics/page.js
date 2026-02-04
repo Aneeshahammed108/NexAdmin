@@ -1,4 +1,4 @@
-import PayrollAnalytics from "@/Pages/Payroll/PayrollAnalytics";
+import PayrollAnalytics from "@/Views/Payroll/PayrollAnalytics";
 
 export default function Page() {
   return <PayrollAnalytics />;

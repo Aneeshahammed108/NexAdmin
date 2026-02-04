@@ -1,4 +1,4 @@
-import DashboardOverview from "@/Pages/Dashboard/DashboardOverview";
+import DashboardOverview from "@/Views/Dashboard/DashboardOverview";
 
 export default function Page() {
   return <DashboardOverview />;

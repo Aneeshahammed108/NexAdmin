@@ -1,4 +1,4 @@
-import EmployeeList from "@/Pages/Employees/EmployeeList";
+import EmployeeList from "@/Views/Employees/EmployeeList";
 
 export default function EmployeesPage() {
   return <EmployeeList />;

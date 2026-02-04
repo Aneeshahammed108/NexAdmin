@@ -1,4 +1,4 @@
-import LeaveHistory from "@/Pages/Leave/LeaveHistory";
+import LeaveHistory from "@/Views/Leave/LeaveHistory";
 
 export default function Page() {
   return <LeaveHistory />;

@@ -1,4 +1,4 @@
-import AttendanceAnalytics from "@/Pages/Attendance/AttendanceAnalytics";
+import AttendanceAnalytics from "@/Views/Attendance/AttendanceAnalytics";
 
 export default function Page() {
   return <AttendanceAnalytics />;

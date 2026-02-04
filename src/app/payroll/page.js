@@ -1,4 +1,4 @@
-import PayrollOverview from "@/Pages/Payroll/PayrollOverview";
+import PayrollOverview from "@/Views/Payroll/PayrollOverview";
 export default function Page() {
   return <PayrollOverview />;
 }

@@ -79,24 +79,6 @@ const menu = [
       { title: "Salary History", path: "/salary/history" },
     ],
   },
-  {
-    title: "Reports",
-    icon: FileBarChart,
-    permission: "reports",
-    children: [
-      { title: "Attendance Report", path: "/reports/attendance" },
-      { title: "Payroll Report", path: "/reports/payroll" },
-    ],
-  },
-  {
-    title: "Settings",
-    icon: Settings,
-    permission: "settings",
-    children: [
-      { title: "Profile", path: "/settings/profile" },
-      { title: "Roles", path: "/settings/roles" },
-    ],
-  },
 ];
 
 export default function Sidebar() {
