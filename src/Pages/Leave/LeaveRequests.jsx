@@ -2,16 +2,21 @@
 
 import PageHeader from "@/Components/Layout/PageHeader";
 import LeaveTable from "@/Components/Leave/LeaveTable";
+import RequireRole from "@/Components/Auth/RequireRole";
 
 export default function LeaveRequests() {
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Leave Requests"
-        subtitle="Approve or reject leave applications"
-      />
+    <RequireRole roles={["Admin", "HR"]}>
+      <div className="space-y-6">
+        <PageHeader
+          title="Leave Requests"
+          subtitle="Approve or reject leave applications"
+        />
 
-      <LeaveTable />
-    </div>
+        <LeaveTable />
+      </div>
+    </RequireRole>
   );
 }
+
+

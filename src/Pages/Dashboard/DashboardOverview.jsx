@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import PageHeader from "@/Components/Layout/PageHeader";
 import StatCard from "@/Components/UI/StatCard";
 
-/* Existing Dashboard Widgets (UNCHANGED) */
 import ProfileCard from "@/Components/Dashboard/ProfileCard";
 import AttendanceCard from "@/Components/Dashboard/AttendanceCard";
 import TeamMembers from "@/Components/Dashboard/TeamMembers";
@@ -19,12 +18,10 @@ import ProjectsGrid from "@/Components/Dashboard/ProjectsGrid";
 import TasksList from "@/Components/Dashboard/TasksList";
 import PerformanceChart from "@/Components/Dashboard/PerformanceChart";
 
-/* Filters */
 import DashboardFilters from "@/Components/Dashboard/DashboardFilters";
 import { dashboardAnalytics } from "@/Data/dashboardAnalytics";
 
-/* ---------------- Skeleton Components ---------------- */
-
+/* Skeletons */
 function CardSkeleton({ height = "h-32" }) {
   return (
     <div className={`animate-pulse rounded-xl border bg-gray-100 ${height}`} />
@@ -37,11 +34,8 @@ function StatSkeleton() {
   );
 }
 
-/* ---------------- Page ---------------- */
-
 export default function DashboardOverview() {
   const [loading, setLoading] = useState(true);
-
   const [filters, setFilters] = useState({
     from: "",
     to: "",
@@ -49,31 +43,68 @@ export default function DashboardOverview() {
   });
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1200);
-    return () => clearTimeout(timer);
+    const t = setTimeout(() => setLoading(false), 1200);
+    return () => clearTimeout(t);
   }, []);
 
-  const analyticsData =
+  const analytics =
     dashboardAnalytics[filters.department] ||
     dashboardAnalytics.All;
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
       <PageHeader
         title="Dashboard"
         subtitle="Overview of your HR system"
       />
 
-      {/* Filters */}
       <DashboardFilters
         filters={filters}
         onChange={setFilters}
       />
 
-      {/* ================= MAIN GRID ================= */}
+      {/* 🔒 STICKY KPI HEADER */}
+      <div className="sticky top-16 z-30">
+        <div className="bg-white/80 backdrop-blur-xl border rounded-2xl p-4 shadow-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            {loading ? (
+              <>
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+              </>
+            ) : (
+              <>
+                <StatCard
+                  title="Total Employees"
+                  value={analytics.employees.total}
+                  href="/dashboard/kpi/employees"
+                />
+                <StatCard
+                  title="Present Today"
+                  value={analytics.attendance.todayPresent}
+                  href="/dashboard/kpi/attendance"
+                />
+                <StatCard
+                  title="On Leave"
+                  value={analytics.leave.pending}
+                  href="/dashboard/kpi/leave"
+                />
+                <StatCard
+                  title="Payroll This Month"
+                  value={`₹${analytics.payroll.thisMonth.toLocaleString()}`}
+                  href="/dashboard/kpi/payroll"
+                />
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* MAIN GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* ================= LEFT COLUMN ================= */}
+        {/* LEFT */}
         <div className="space-y-8">
           {loading ? (
             <>
@@ -93,48 +124,8 @@ export default function DashboardOverview() {
           )}
         </div>
 
-        {/* ================= RIGHT COLUMN ================= */}
+        {/* RIGHT */}
         <div className="lg:col-span-2 space-y-8">
-          {/* ✅ MAIN KPI BOXES (ONLY THESE REMAIN) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-            {loading ? (
-              <>
-                <StatSkeleton />
-                <StatSkeleton />
-                <StatSkeleton />
-                <StatSkeleton />
-              </>
-            ) : (
-              <>
-                <StatCard
-                  title="Total Employees"
-                  value={analyticsData.employees.total}
-                  href="/dashboard/kpi/employees"
-                />
-
-                <StatCard
-                  title="Present Today"
-                  value={analyticsData.attendance.todayPresent}
-                  href="/dashboard/kpi/attendance"
-                />
-
-                <StatCard
-                  title="On Leave"
-                  value={analyticsData.leave.pending}
-                  href="/dashboard/kpi/leave"
-                />
-
-                <StatCard
-                  title="Payroll This Month"
-                  value={`₹${analyticsData.payroll.thisMonth.toLocaleString()}`}
-                  href="/dashboard/kpi/payroll"
-                />
-
-              </>
-            )}
-          </div>
-
-          {/* Content Sections (UNCHANGED) */}
           {loading ? (
             <>
               <CardSkeleton height="h-72" />
